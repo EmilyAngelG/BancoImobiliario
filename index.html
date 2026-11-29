@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d58">
+  <title>Banco Imobiliário — Edição da Família</title>
+  <style>
+    :root {
+      --navy:#102d58; --blue:#174b86; --blue2:#2169ad; --gold:#e7b84f;
+      --gold2:#f7d986; --ink:#17263a; --muted:#6b7890; --paper:#f3f6fb;
+      --white:#fff; --green:#16845b; --red:#c54b4b; --line:#e4eaf2;
+      --shadow:0 14px 35px rgba(16,45,88,.10);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .topbar{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 18px 30px;border-bottom:5px solid var(--gold)}
+    .top-inner{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--gold2),var(--gold));display:grid;place-items:center;color:var(--navy);font-size:27px;box-shadow:inset 0 1px 0 #fff8}
+    .brand h1{font-size:clamp(18px,3vw,24px);margin:0;letter-spacing:.04em}
+    .brand small{display:block;color:#d8e4f4;font-size:10px;letter-spacing:.2em;margin-top:4px;font-weight:700}
+    .connection{font-size:12px;color:#e7f2ff;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.header-actions{display:flex;gap:7px;align-items:center}.header-actions .btn{padding:8px 11px;font-size:11px}.history{max-height:350px;overflow-y:auto;padding-right:4px;overscroll-behavior:contain}.history::-webkit-scrollbar{width:7px}.history::-webkit-scrollbar-thumb{background:#cbd6e5;border-radius:8px}.history::-webkit-scrollbar-track{background:#f3f6fb;border-radius:8px}.money-flash{position:fixed;inset:0;z-index:30;pointer-events:none;display:grid;place-items:center;animation:flashFade 1.15s ease forwards}.money-flash span{font-size:clamp(54px,13vw,110px);filter:drop-shadow(0 8px 10px #0003);animation:moneyPop 1.1s cubic-bezier(.2,.8,.2,1) forwards}@keyframes moneyPop{0%{transform:translateY(35px) scale(.3) rotate(-18deg);opacity:0}25%{opacity:1;transform:translateY(-12px) scale(1.15) rotate(8deg)}75%{opacity:1;transform:translateY(-28px) scale(1) rotate(-5deg)}100%{opacity:0;transform:translateY(-90px) scale(.8)}}@keyframes flashFade{0%,75%{background:#f7d98618}100%{background:transparent}}.endgame{background:linear-gradient(145deg,#102d58,#1c5790);color:white;border:2px solid var(--gold);text-align:center;overflow:hidden}.endgame h2,.endgame h3{color:white}.winner{border:2px solid var(--gold);background:linear-gradient(145deg,#fff9e7,#fff);position:relative}.winner:before{content:"👑";font-size:27px;position:absolute;right:12px;top:8px}.end-results{display:grid;gap:12px}.end-row{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:14px}.end-row strong{color:var(--gold2)}.end-row small{display:block;color:#dce8f7;margin-top:4px}.end-total{font-size:20px;font-weight:900;color:var(--gold2)}.confetti{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-20px;width:9px;height:16px;background:var(--gold);animation:fall 2.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.1}}
+    .dot{width:8px;height:8px;border-radius:50%;background:#f4c95d;display:inline-block}
+    main{max-width:1080px;margin:-12px auto 50px;padding:0 18px}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+    .hero{background:linear-gradient(130deg,#fff,#fffaf0);border-color:#f0dfb8}
+    h2{margin:0 0 6px;color:var(--navy);font-size:20px}
+    h3{margin:0;color:var(--navy);font-size:15px}
+    p{color:var(--muted);line-height:1.5}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:#a77a1b;text-transform:uppercase;margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    .players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .player-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(160deg,#fff,#f7f9fd);min-width:0}
+    .player-card .name{font-weight:800;color:var(--navy);overflow-wrap:anywhere}
+    .player-card .tag{font-size:10px;letter-spacing:.12em;color:var(--muted);margin:5px 0 12px}
+    .money{font-weight:850;font-size:clamp(16px,2.1vw,22px);color:var(--blue);white-space:nowrap}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .btn{border:0;border-radius:12px;padding:10px 15px;font-weight:800;transition:.15s;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .primary{background:var(--gold);color:#33260a;box-shadow:0 5px 12px #e7b84f40}
+    .primary:hover{background:var(--gold2);transform:translateY(-1px)}
+    .blue{background:var(--blue);color:#fff}
+    .blue:hover{background:var(--blue2)}
+    .soft{background:#edf3fa;color:var(--blue)}
+    .danger{background:#fff0f0;color:var(--red)}
+    .full{width:100%}
+    .field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+    label{font-size:12px;font-weight:800;color:#52627a}
+    input,select{width:100%;padding:11px 13px;border:1px solid #dbe3ee;border-radius:11px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2169ad18}
+    .segmented{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}
+    .segmented button{border:1px solid var(--line);background:#f6f8fb;border-radius:11px;padding:11px;font-weight:800;color:var(--muted)}
+    .segmented button.active.in{background:#e8f7f0;border-color:#b8e3cf;color:var(--green)}
+    .segmented button.active.out{background:#fff0f0;border-color:#f0c5c5;color:var(--red)}
+    .history{display:flex;flex-direction:column;gap:10px}
+    .transaction{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .transaction strong{display:block;font-size:13px;color:var(--ink)}
+    .transaction small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+    .amount{font-weight:850;white-space:nowrap}
+    .positive{color:var(--green)} .negative{color:var(--red)}
+    .balance-box{background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:18px;padding:22px;color:white;margin-bottom:18px;position:relative;overflow:hidden}
+    .balance-box:after{content:"★";position:absolute;right:20px;top:0;font-size:100px;color:#ffffff0d}
+    .balance-box .label{color:#d8e4f4;font-size:11px;font-weight:800;letter-spacing:.16em}
+    .balance-box .money{font-size:clamp(30px,6vw,42px);color:var(--gold2);margin-top:8px}
+    .links{display:grid;gap:9px}
+    .link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px}
+    .link-row div{min-width:0}
+    .link-row strong{display:block;font-size:12px}
+    .link-row small{display:block;color:var(--muted);overflow-wrap:anywhere;font-size:10px;margin-top:3px}
+    .link-row button{flex-shrink:0}
+    .notice{padding:12px 14px;border-radius:12px;background:#fff8e8;border:1px solid #f2dfb4;color:#765718;font-size:12px;line-height:1.5}
+    .error{padding:12px 14px;border-radius:12px;background:#fff0f0;border:1px solid #f2caca;color:#9b3030;font-size:13px;margin-bottom:14px}
+    .success{padding:12px 14px;border-radius:12px;background:#eaf7f0;border:1px solid #c8e9d7;color:#176343;font-size:13px;margin-bottom:14px}
+    .empty{text-align:center;padding:24px 12px;color:var(--muted);font-size:13px}
+    .hidden{display:none!important}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .footer{text-align:center;color:#8793a5;font-size:11px;padding:12px}
+    .spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff70;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .visibility-btn{white-space:nowrap;padding:8px 11px;font-size:12px}
+    .balance-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .player-card.final-card{display:flex;flex-direction:column;gap:8px}
+    .player-card.final-card .final-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px;color:var(--muted)}
+    .player-card.final-card .final-line strong{color:var(--ink);font-size:13px;text-align:right}
+    .player-card.final-card .final-total{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+    .player-card.final-card .final-total strong{font-size:17px;color:var(--blue)}
+    .player-card.final-winner{border:2px solid var(--gold);background:linear-gradient(145deg,#fff8df,#fff);box-shadow:0 8px 22px #e7b84f35}
+    .player-card.final-winner .name:after{content:"  👑";font-size:18px}
+    .player-card .masked{letter-spacing:.12em;color:var(--muted)}
+    .money-rain{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+    .money-rain span{position:absolute;top:-70px;left:var(--left);font-size:var(--size);animation:moneyFall var(--duration) ease-in var(--delay) forwards;filter:drop-shadow(0 5px 5px #0002)}
+    @keyframes moneyFall{0%{transform:translateY(-5vh) rotate(0deg) scale(.7);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(115vh) rotate(var(--spin)) scale(1);opacity:0}}
+    @media(max-width:430px){.balance-head-actions{gap:6px}.visibility-btn{font-size:11px;padding:7px 9px}.player-card.final-card .final-line{font-size:11px}}
+
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.players{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}.topbar{padding:18px 16px 27px}}
+    @media(max-width:430px){main{padding:0 11px}.players{gap:8px}.player-card{padding:12px}.money{font-size:18px}.top-inner{align-items:flex-start}.connection{font-size:10px}.btn{padding:11px 13px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-mark">★</div>
+        <div><h1>BANCO IMOBILIÁRIO</h1><small>EDIÇÃO DA FAMÍLIA</small></div>
+      </div>
+      <div class="connection"><span class="dot" id="connectionDot"></span><span id="connectionText">Conectando...</span><div id="headerActions" class="header-actions hidden"><button class="btn primary" id="headerNewGame">＋ Nova partida</button><button class="btn danger" id="headerEndGame">Encerrar partida</button></div></div>
+    </div>
+  </header>
+  <main>
+    <div id="message" class="hidden"></div>
+    <section id="loading" class="panel"><p>Conectando ao banco da partida...</p></section>
+
+    <section id="createView" class="hidden">
+      <div class="panel hero">
+        <p class="eyebrow">🏦 Banco da partida</p>
+        <h2>Vamos começar uma nova partida?</h2>
+        <p>Configure os quatro jogadores e o saldo inicial de cada um.</p>
+      </div>
+      <div class="panel">
+        <p class="muted">Cadastre de um a quatro jogadores. Os campos não preenchidos serão ignorados.</p>
+        <div id="createPlayers"></div>
+        <button class="btn primary full" id="createGameBtn">🎲 Criar partida e gerar links</button>
+      </div>
+      <div id="createdLinks" class="panel hidden">
+        <p class="eyebrow">Partida criada</p><h2>Compartilhe os links</h2>
+        <p>Envie o link individual para cada jogador. O banco continua acessível pela página principal.</p>
+        <div class="links" id="linkList"></div>
+      </div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="panel">
+        <div class="section-head"><div><p class="eyebrow">🎲 Patrimônio</p><h3>Saldo dos jogadores</h3></div><div class="balance-head-actions"><span class="muted" style="font-size:11px">Atualização em tempo real</span><button class="btn soft visibility-btn" id="toggleBalances" type="button" aria-label="Mostrar saldos" aria-pressed="false">🙈 Ocultar valores</button></div></div>
+        <div class="players" id="adminBalances"></div>
+      </div>
+      <div class="grid">
+        <div class="panel">
+          <p class="eyebrow">💬 Movimentações</p><h3 style="margin-bottom:15px">Registrar operação</h3>
+          <div class="segmented"><button id="entryBtn" class="active in">＋ Entrada</button><button id="exitBtn">− Saída</button></div>
+          <div class="field"><label for="adminPlayer">Jogador</label><select id="adminPlayer"></select></div>
+          <div class="field"><label for="adminAmount">Valor (R$)</label><input id="adminAmount" class="currency" inputmode="numeric" placeholder="R$ 0,00"></div>
+          <div class="field"><label for="adminReason">Motivo (opcional)</label><input id="adminReason" list="bankReasons" maxlength="80" placeholder="Escolha ou escreva um motivo"><datalist id="bankReasons"><option value="Sorte"><option value="Revés"><option value="Hipoteca"><option value="Casa premiada"><option value="Casa da moeda"></datalist></div>
+          <button class="btn primary full" id="adminRegister">Registrar movimentação</button>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><p class="eyebrow">📜 Movimentações</p><h3>Histórico recente</h3></div></div>
+          <div class="history" id="adminHistory"><div class="empty">Nenhuma movimentação ainda.</div></div>
+        </div>
+      </div>
+
+      <div id="endSetup" class="panel hidden">
+        <p class="eyebrow">🏁 Encerramento da partida</p><h2>Informe o patrimônio em propriedades</h2>
+        <p>Digite o valor estimado dos títulos e melhorias de cada jogador. O saldo em dinheiro será somado automaticamente.</p>
+        <div id="assetFields"></div>
+        <div class="two"><button class="btn soft" id="cancelEnd">Voltar</button><button class="btn primary" id="confirmEnd">Confirmar encerramento</button></div>
+      </div>
+      <div id="endResults" class="panel endgame hidden">
+        <p class="eyebrow" style="color:#f7d986">🏆 Fim de jogo</p><h2>Grande partida!</h2><p style="color:#dce8f7">Confira o patrimônio final de cada jogador.</p>
+        <div class="end-results" id="endResultsList"></div>
+        <p id="winnerText" style="font-size:20px;font-weight:900;color:#f7d986"></p>
+        <button class="btn primary" id="endDone">Concluir</button>
+      </div>
+      <div class="panel" id="adminPlayerLinksPanel">
+        <p class="eyebrow">🔗 Links dos jogadores</p><h3 style="margin-bottom:12px">Compartilhe os acessos individuais</h3>
+        <div class="links" id="adminPlayerLinks"></div>
+      </div>
+    </section>
+
+    <section id="playerView" class="hidden">
+      <div class="panel hero"><p class="eyebrow">Sua partida</p><h2 id="playerGreeting">Olá!</h2><p id="playerGameName"></p></div>
+      <div class="balance-box"><div class="label">SEU SALDO NO JOGO</div><div class="money" id="playerBalance">R$ 0,00</div></div>
+      <div class="grid">
+        <div class="panel">
+          <p class="eyebrow">💸 Movimentar dinheiro</p><h3 style="margin-bottom:15px">Fazer transferência</h3>
+          <div class="field"><label for="recipient">Enviar para</label><select id="recipient"></select></div>
+          <div class="field"><label for="playerAmount">Valor (R$)</label><input id="playerAmount" class="currency" inputmode="numeric" placeholder="R$ 0,00"></div>
+          <div class="field"><label for="playerReason">Motivo (opcional)</label><input id="playerReason" list="playerReasons" maxlength="80" placeholder="Escolha ou escreva um motivo"><datalist id="playerReasons"><option value="Sorte"><option value="Revés"><option value="Prisão"><option value="Compra de título"><option value="Melhoria de título"><option value="Pagamento de aluguel"></datalist></div>
+          <button class="btn primary full" id="transferBtn">Transferir dinheiro</button>
+          <p class="muted" style="font-size:11px;margin-bottom:0">Para pagar o banco, escolha “Banco” como destinatário.</p>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">📜 Seu extrato</p><h3 style="margin-bottom:15px">Suas movimentações</h3>
+          <div class="history" id="playerHistory"><div class="empty">Nenhuma movimentação ainda.</div></div>
+        </div>
+      </div>
+    </section>
+    <div class="footer">Banco Imobiliário · Edição da Família</div>
+  </main>
+
+  <!-- Firebase compat SDK: permite usar este arquivo diretamente, sem npm/build. -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAD5fxkPw859BReepsknf9LCfYAR_Yn4GM",
+      authDomain: "bancoimobiliario-97c2d.firebaseapp.com",
+      databaseURL: "https://bancoimobiliario-97c2d-default-rtdb.firebaseio.com",
+      projectId: "bancoimobiliario-97c2d",
+      storageBucket: "bancoimobiliario-97c2d.firebasestorage.app",
+      messagingSenderId: "328836869512",
+      appId: "1:328836869512:web:7033b873f43e4ec27e9e3d",
+      measurementId: "G-0XRQTPD214"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const nowLabel = timestamp => new Date(timestamp || Date.now()).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    let currentPartyId = params.get('party');
+    let currentRole = params.get('role');
+    let currentPlayerId = params.get('player');
+    let partyData = null;
+    let operationType = 'in';
+    let partyListener = null;
+    let busy = false;
+
+    function showMessage(text, type='error') {
+      const el = $('message'); el.className = type; el.textContent = text;
+      window.scrollTo({top:0,behavior:'smooth'});
+      setTimeout(()=>{ if(el.textContent===text) el.classList.add('hidden'); },6500);
+    }
+    function showView(id) {
+      ['loading','createView','adminView','playerView'].forEach(v => $(v).classList.toggle('hidden',v!==id));
+    }
+    function setBusy(button, value, label) {
+      button.disabled = value;
+      if(value) { button.dataset.oldText=button.textContent; button.innerHTML='<span class="spinner"></span> Processando...'; }
+      else button.textContent=label || button.dataset.oldText || 'Registrar';
+    }
+    function centsFromInput(value) {
+      const normalized = String(value).replace(/R\$/gi,'').trim().replace(/\s/g,'').replace(/\./g,'').replace(',','.');
+      const amount = Number(normalized);
+      if(!Number.isFinite(amount) || amount<=0 || amount>100000000) return null;
+      return Math.round(amount*100);
+    }
+    function randomToken(bytes=24) {
+      const arr = new Uint8Array(bytes); crypto.getRandomValues(arr);
+      return Array.from(arr,b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    function baseUrl() { return location.origin + location.pathname; }
+    function playerUrl(pid, playerId) { return `${baseUrl()}?party=${encodeURIComponent(pid)}&player=${encodeURIComponent(playerId)}`; }
+    function adminUrl(pid, token) { return `${baseUrl()}?party=${encodeURIComponent(pid)}&role=admin&key=${encodeURIComponent(token)}`; }
+    function copyText(text, button) {
+      const done=()=>{const old=button.textContent;button.textContent='Copiado!';setTimeout(()=>button.textContent=old,1400);};
+      if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+      else fallbackCopy(text,done);
+    }
+    function fallbackCopy(text,done) {
+      const input=document.createElement('textarea');input.value=text;document.body.appendChild(input);input.select();
+      try{document.execCommand('copy');done();}catch(e){showMessage('Não foi possível copiar automaticamente. Segure o link para copiá-lo.');}
+      input.remove();
+    }
+    function linkRow(label,url) {
+      return `<div class="link-row"><div><strong>${escapeHtml(label)}</strong><small>${escapeHtml(url)}</small></div><button class="btn soft" data-copy="${escapeHtml(url)}">Copiar</button></div>`;
+    }
+    function wireCopy(container) {
+      container.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copyText(btn.dataset.copy,btn)));
+    }
+    function formatTransaction(tx, viewerId=null) {
+      const players=partyData?.players || {};
+      const from=tx.from==='bank'?'Banco':(players[tx.from]?.name || 'Jogador');
+      const to=tx.to==='bank'?'Banco':(players[tx.to]?.name || 'Jogador');
+      let title='';
+      if(tx.kind==='bank_in') title=`Banco pagou — ${to}`;
+      else if(tx.kind==='bank_out') title=`${from} pagou ao banco`;
+      else if(tx.kind==='transfer') title=viewerId ? (tx.from===viewerId?`Transferência para ${to}`:`Recebimento de ${from}`) : `${from} → ${to}`;
+      const isPositive=viewerId ? tx.to===viewerId : tx.kind==='bank_in';
+      const amount=(isPositive?'+':'−')+money(tx.amount);
+      return `<div class="transaction"><div><strong>${escapeHtml(title)}</strong><small>${escapeHtml(tx.reason ? tx.reason+' · ' : '')}${escapeHtml(nowLabel(tx.createdAt))}</small></div><div class="amount ${isPositive?'positive':'negative'}">${amount}</div></div>`;
+    }
+    function getTransactions() {
+      return Object.values(partyData?.transactions || {}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    }
+    let balancesVisible = false;
+    function displayMoney(value) {
+      return balancesVisible ? money(value) : '<span class="masked">••••••••</span>';
+    }
+    function renderAdmin() {
+      if(!partyData) return;
+      $('headerActions').classList.remove('hidden');
+      const players=partyData.players || {};
+      $('adminPlayer').innerHTML=Object.entries(players).map(([id,p])=>`<option value="${escapeHtml(id)}">${escapeHtml(p.name)}</option>`).join('');
+      const playerLinks=Object.entries(players).map(([id,p],i)=>[`Jogador ${i+1} · ${p.name}`,playerUrl(currentPartyId,id)]);
+      $('adminPlayerLinks').innerHTML=playerLinks.map(([label,url])=>linkRow(label,url)).join('');
+      wireCopy($('adminPlayerLinks'));
+      const ended=partyData.status==='ended';
+      const ranking=Object.entries(players).map(([id,p])=>{
+        const assets=Number(partyData.finalAssets?.[id]||0), cash=Number(p.balance||0);
+        return {id,name:p.name,cash,assets,total:cash+assets};
+      }).sort((a,b)=>b.total-a.total);
+      const highest=ranking[0]?.total;
+      $('adminBalances').innerHTML=ended
+        ? ranking.map((r,i)=>`<div class="player-card final-card ${r.total===highest?'final-winner':''}">
+            <div class="name">${escapeHtml(r.name)}</div><div class="tag">${r.total===highest?'VENCEDOR':'JOGADOR '+(i+1)}</div>
+            <div class="final-line"><span>Dinheiro</span><strong>${displayMoney(r.cash)}</strong></div>
+            <div class="final-line"><span>Propriedades</span><strong>${displayMoney(r.assets)}</strong></div>
+            <div class="final-line final-total"><span>Patrimônio total</span><strong>${displayMoney(r.total)}</strong></div>
+          </div>`).join('')
+        : Object.entries(players).map(([id,p],i)=>`<div class="player-card"><div class="name">${escapeHtml(p.name)}</div><div class="tag">JOGADOR ${i+1}</div><div class="money">${displayMoney(p.balance)}</div></div>`).join('');
+      const toggle=$('toggleBalances');
+      if(toggle){
+        toggle.textContent=balancesVisible?'👁️ Ocultar valores':'🙈 Mostrar valores';
+        toggle.setAttribute('aria-label',balancesVisible?'Ocultar saldos':'Mostrar saldos');
+        toggle.setAttribute('aria-pressed',String(balancesVisible));
+      }
+      const txs=getTransactions();
+      $('adminHistory').innerHTML=txs.length?txs.slice(0,25).map(tx=>formatTransaction(tx)).join(''):'<div class="empty">Nenhuma movimentação ainda.</div>';
+      const linksPanel=$('adminPlayerLinksPanel');
+      if(linksPanel) linksPanel.classList.toggle('hidden',!playerLinks.length);
+    }
+    function renderPlayer() {
+      if(!partyData) return;
+      const player=partyData.players?.[currentPlayerId];
+      if(!player) { showMessage('Este link de jogador não corresponde a esta partida.'); return; }
+      $('playerGreeting').textContent=`Olá, ${player.name}! 👋`;
+      $('playerGameName').textContent='Edição da Família';
+      $('playerBalance').textContent=money(player.balance);
+      const recipients=[['bank','Banco'],...Object.entries(partyData.players||{}).filter(([id])=>id!==currentPlayerId).map(([id,p])=>[id,p.name])];
+      $('recipient').innerHTML=recipients.map(([id,name])=>`<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`).join('');
+      const txs=getTransactions().filter(tx=>tx.from===currentPlayerId || tx.to===currentPlayerId);
+      $('playerHistory').innerHTML=txs.length?txs.slice(0,30).map(tx=>formatTransaction(tx,currentPlayerId)).join(''):'<div class="empty">Nenhuma movimentação ainda.</div>';
+    }
+    function onPartySnapshot(snapshot) {
+      if(!snapshot.exists()) { showMessage('Esta partida não foi encontrada. Confira o link.'); showView('createView'); return; }
+      const previousKey=lastTransactionKey;
+      partyData=snapshot.val();
+      const latest=Object.entries(partyData.transactions||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0))[0]?.[0]||null;
+      if(currentRole==='admin' && previousKey!==null && latest && latest!==previousKey) showMoneyEffect();
+      lastTransactionKey=latest;
+      if(partyData.status==='ended'){
+        if(currentRole==='admin'){renderAdmin();$('endResults').classList.add('hidden');$('headerEndGame').disabled=true;$('headerEndGame').textContent='Partida encerrada';renderEndResults();}
+        else {showView('playerView');renderPlayer();showMessage('Esta partida foi encerrada. Você pode consultar o resultado, mas não realizar movimentações.','success');}
+        return;
+      }
+      if(currentRole==='admin') renderAdmin(); else renderPlayer();
+    }
+    function listenToParty() {
+      const ref=db.ref(`parties/${currentPartyId}`);
+      partyListener=snapshot=>onPartySnapshot(snapshot);
+      ref.on('value',partyListener,error=>showMessage('Não foi possível ler a partida: '+error.message));
+    }
+    function renderCreatePlayers() {
+      $('createPlayers').innerHTML=Array.from({length:4},(_,i)=>`
+        <div class="two">
+          <div class="field"><label for="newName${i}">Jogador ${i+1}</label><input id="newName${i}" maxlength="24" placeholder="${['João','Maria','Pedro','Ana'][i]}"></div>
+          <div class="field"><label for="newBalance${i}">Saldo inicial (R$)</label><input id="newBalance${i}" inputmode="decimal" value="15000,00"></div>
+        </div>`).join('');
+    }
+    async function createGame() {
+      if(busy) return;
+      const name='Banco Imobiliário';
+      const players={};
+      for(let i=0;i<4;i++){
+        const playerName=$(`newName${i}`).value.trim();
+        if(!playerName) continue;
+        const balance=centsFromInput($(`newBalance${i}`).value);
+        if(balance===null){showMessage(`Confira o saldo inicial de ${playerName}. Use um valor maior que zero.`);return;}
+        players[`p${i+1}`]={name:playerName,balance};
+      }
+      if(Object.keys(players).length===0){showMessage('Informe pelo menos um jogador.');return;}
+      const button=$('createGameBtn');busy=true;setBusy(button,true);
+      try{
+        const partyRef=db.ref('parties').push();
+        const token='';
+        await partyRef.set({createdAt:firebase.database.ServerValue.TIMESTAMP,createdBy:auth.currentUser.uid,players,transactions:{},status:'active'});
+        await db.ref('activePartyId').set(partyRef.key);
+        currentPartyId=partyRef.key;currentRole='admin';
+        const links=Object.entries(players).map(([id,p],i)=>[`Jogador ${i+1} · ${p.name}`,playerUrl(currentPartyId,id)]);
+        $('linkList').innerHTML=links.map(([label,url])=>linkRow(label,url)).join('');wireCopy($('linkList'));
+        $('adminPlayerLinks').innerHTML=links.map(([label,url])=>linkRow(label,url)).join('');wireCopy($('adminPlayerLinks'));
+        $('adminPlayerLinksPanel').classList.remove('hidden');
+        $('createdLinks').classList.remove('hidden');
+        history.replaceState({},'',baseUrl());
+        showMessage('Partida criada! Os links estão prontos para compartilhar.','success');
+        listenToParty();showView('adminView');
+      }catch(error){showMessage('Erro ao criar partida: '+error.message);}
+      finally{busy=false;setBusy(button,false,'🎲 Criar partida e gerar links');}
+    }
+    async function updatePartyTransaction(txId, transaction, changes) {
+      const ref=db.ref(`parties/${currentPartyId}`);
+      const result=await ref.transaction(current=>{
+        if(!current || !current.players || current.status==='ended') return;
+        const next=JSON.parse(JSON.stringify(current));
+        for(const [pid,delta] of Object.entries(changes)){
+          if(pid==='bank') continue;
+          if(!next.players[pid]) return;
+          const newBalance=Number(next.players[pid].balance||0)+delta;
+          if(newBalance<0) return;
+          next.players[pid].balance=newBalance;
+        }
+        next.transactions=next.transactions||{};
+        next.transactions[txId]=transaction;
+        return next;
+      },undefined,false);
+      if(!result.committed) throw new Error('Operação não concluída. Verifique se o saldo é suficiente e tente novamente.');
+    }
+    async function adminOperation() {
+      if(busy) return;
+      if(partyData?.status==='ended'){showMessage('A partida está encerrada.');return;}
+      const playerId=$('adminPlayer').value, amount=centsFromInput($('adminAmount').value);
+      if(amount===null){showMessage('Digite um valor válido maior que zero.');return;}
+      if(operationType==='out' && Number(partyData?.players?.[playerId]?.balance||0)<amount){showMessage('O saldo deste jogador é insuficiente.');return;}
+      const txId=db.ref(`parties/${currentPartyId}/transactions`).push().key;
+      const tx={kind:operationType==='in'?'bank_in':'bank_out',from:operationType==='in'?'bank':playerId,to:operationType==='in'?playerId:'bank',amount,reason:$('adminReason').value.trim(),createdAt:Date.now(),by:'admin'};
+      const changes={[playerId]:operationType==='in'?amount:-amount};
+      const button=$('adminRegister');busy=true;setBusy(button,true);
+      try{await updatePartyTransaction(txId,tx,changes);$('adminAmount').value='';$('adminReason').value='';showMessage('Movimentação registrada!','success');}
+      catch(e){showMessage(e.message);}
+      finally{busy=false;setBusy(button,false,'Registrar movimentação');}
+    }
+    async function playerTransfer() {
+      if(busy) return;
+      if(partyData?.status==='ended'){showMessage('A partida está encerrada.');return;}
+      const to=$('recipient').value, amount=centsFromInput($('playerAmount').value);
+      if(amount===null){showMessage('Digite um valor válido maior que zero.');return;}
+      const fromBalance=Number(partyData?.players?.[currentPlayerId]?.balance||0);
+      if(fromBalance<amount){showMessage('Você não tem saldo suficiente para essa operação.');return;}
+      if(to===currentPlayerId){showMessage('Escolha outro destinatário.');return;}
+      const txId=db.ref(`parties/${currentPartyId}/transactions`).push().key;
+      const tx={kind:'transfer',from:currentPlayerId,to,amount,reason:$('playerReason').value.trim(),createdAt:Date.now(),by:'player'};
+      const changes={[currentPlayerId]:-amount}; if(to!=='bank') changes[to]=amount;
+      const button=$('transferBtn');busy=true;setBusy(button,true);
+      try{await updatePartyTransaction(txId,tx,changes);$('playerAmount').value='';$('playerReason').value='';showMessage(to==='bank'?'Pagamento ao banco realizado!':'Transferência realizada!','success');}
+      catch(e){showMessage(e.message);}
+      finally{busy=false;setBusy(button,false,'Transferir dinheiro');}
+    }
+    function setOperation(type) {
+      operationType=type;
+      $('entryBtn').className=type==='in'?'active in':'';
+      $('exitBtn').className=type==='out'?'active out':'';
+    }
+
+    let lastTransactionKey = null;
+    let gameIsEnding = false;
+    let endResultsShown = false;
+    function showMoneyEffect() {
+      const effect=document.createElement('div');effect.className='money-rain';
+      const symbols=['💵','💴','🪙','💰','🪙','💶'];
+      for(let i=0;i<22;i++){
+        const piece=document.createElement('span');
+        piece.textContent=symbols[i%symbols.length];
+        piece.style.setProperty('--left',(Math.random()*96)+'%');
+        piece.style.setProperty('--size',(22+Math.random()*22)+'px');
+        piece.style.setProperty('--duration',(1.7+Math.random()*1.2)+'s');
+        piece.style.setProperty('--delay',(Math.random()*.55)+'s');
+        piece.style.setProperty('--spin',(360+Math.random()*540)+'deg');
+        effect.appendChild(piece);
+      }
+      document.body.appendChild(effect);setTimeout(()=>effect.remove(),3900);
+    }
+    function attachCurrencyMask(input) {
+      input.addEventListener('input',()=>{
+        const digits=input.value.replace(/\D/g,'');
+        if(!digits){input.value='';return;}
+        const value=(Number(digits)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+        input.value='R$ '+value;
+      });
+    }
+    function renderEndSetup() {
+      const players=partyData?.players||{};
+      $('assetFields').innerHTML=Object.entries(players).map(([id,p])=>`
+        <div class="field"><label for="asset_${id}">${escapeHtml(p.name)} — patrimônio em propriedades (R$)</label><input id="asset_${id}" class="currency" inputmode="numeric" placeholder="R$ 0,00"></div>`).join('');
+      $('assetFields').querySelectorAll('.currency').forEach(attachCurrencyMask);
+      $('endSetup').classList.remove('hidden');
+      $('endSetup').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function renderEndResults() {
+      if(endResultsShown) return;
+      endResultsShown=true;
+      $('endSetup').classList.add('hidden');
+      $('endResults').classList.add('hidden');
+      renderAdmin();
+      const conf=document.createElement('div');conf.className='confetti';
+      for(let i=0;i<70;i++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.animationDelay=(Math.random()*.8)+'s';bit.style.background=['#e7b84f','#fff','#63b6e8','#8bd5a9'][i%4];conf.appendChild(bit);}
+      document.body.appendChild(conf);setTimeout(()=>conf.remove(),3800);
+      $('adminBalances').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    async function confirmEndGame() {
+      const assets={};
+      for(const [id,p] of Object.entries(partyData.players||{})){
+        const raw=$(`asset_${id}`).value;
+        const value=raw.trim()===''?0:centsFromInput(raw);
+        if(value===null){showMessage(`Confira o patrimônio de ${p.name}.`);return;}
+        assets[id]=value;
+      }
+      if(!confirm('Encerrar esta partida? Depois da confirmação, não será possível registrar novas movimentações.'))return;
+      try{
+        await db.ref(`parties/${currentPartyId}`).transaction(current=>{
+          if(!current||current.status==='ended')return;
+          current.status='ended';current.endedAt=Date.now();current.finalAssets=assets;return current;
+        });
+        $('endSetup').classList.add('hidden');
+        showMessage('Partida encerrada! Resultado final calculado.','success');
+      }catch(e){showMessage('Não foi possível encerrar: '+e.message);}
+    }
+    function invalidateOldParty() {
+      if(!currentPartyId)return;
+      db.ref('activePartyId').on('value',snap=>{
+        if(snap.val()!==currentPartyId){
+          if(partyListener)db.ref(`parties/${currentPartyId}`).off('value',partyListener);
+          showView('createView');$('headerActions').classList.add('hidden');
+          showMessage('Este link pertence a uma partida anterior e foi desativado.','error');
+        }
+      });
+    }
+
+    function initApp() {
+      renderCreatePlayers();
+      $('createGameBtn').addEventListener('click',createGame);
+      $('headerNewGame').addEventListener('click',async()=>{if(confirm('Criar uma nova partida? Os links da partida atual serão desativados imediatamente.')){try{await db.ref('activePartyId').set(null);location.href=baseUrl();}catch(e){showMessage('Não foi possível iniciar uma nova partida: '+e.message);}}});
+      $('headerEndGame').addEventListener('click',()=>{if(partyData?.status==='ended'){showMessage('Esta partida já foi encerrada.');return;}renderEndSetup();});
+      $('cancelEnd').addEventListener('click',()=>$('endSetup').classList.add('hidden'));
+      $('confirmEnd').addEventListener('click',confirmEndGame);
+      $('endDone').addEventListener('click',()=>$('adminBalances').scrollIntoView({behavior:'smooth'}));
+      $('toggleBalances').addEventListener('click',()=>{balancesVisible=!balancesVisible;renderAdmin();});
+      document.querySelectorAll('.currency').forEach(attachCurrencyMask);
+      $('entryBtn').addEventListener('click',()=>setOperation('in'));
+      $('exitBtn').addEventListener('click',()=>setOperation('out'));
+      $('adminRegister').addEventListener('click',adminOperation);
+      $('transferBtn').addEventListener('click',playerTransfer);
+      firebase.database().ref('.info/connected').on('value',snap=>{
+        $('connectionText').textContent=snap.val()?'Conectado':'Sem conexão';
+        $('connectionDot').style.background=snap.val()?'#75e0a5':'#ff8e8e';
+      });
+      auth.signInAnonymously().then(async()=>{
+        if(!currentPartyId){
+          const active=await db.ref('activePartyId').once('value');
+          currentPartyId=active.val();
+          if(!currentPartyId){showView('createView');return;}
+          currentRole='admin';showView('adminView');listenToParty();invalidateOldParty();return;
+        }
+        const active=await db.ref('activePartyId').once('value');
+        if(active.val()!==currentPartyId){showMessage('Este link pertence a uma partida anterior e foi desativado.');showView('createView');return;}
+        if(currentPlayerId){currentRole='player';showView('playerView');listenToParty();invalidateOldParty();}
+        else{showMessage('Link de jogador incompleto.');showView('createView');}
+      }).catch(error=>{
+        showMessage('Falha na autenticação Firebase: '+error.message);
+        showView('createView');
+      });
+    }
+    initApp();
+  </script>
+</body>
+</html>
